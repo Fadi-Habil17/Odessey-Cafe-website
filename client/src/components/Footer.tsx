@@ -10,12 +10,12 @@ export default function Footer() {
           <div className="mb-4 flex items-center gap-3">
             <img
               src="/Logo.jpg"
-              alt="Odessey Cafe logo"
+              alt="Odyssey Cafe logo"
               className="h-11 w-11 rounded-full border border-[#DAB383] bg-[#F5F0E8] object-contain p-1"
             />
             <div>
               <h3 className="font-display text-3xl leading-none tracking-[0.08em] text-[#F5F0E8]">
-                ODEYSSEY
+                ODYSSEY
               </h3>
               <p className="text-[10px] uppercase tracking-[0.28em] text-[#DAB383]">
                 CAFE
@@ -43,7 +43,7 @@ export default function Footer() {
             </li>
             <li className="flex items-start gap-2">
               <Instagram size={16} className="mt-0.5 text-[#DAB383]" />
-              @odeyssey.cafe
+              @odyssey.cafe
             </li>
           </ul>
         </div>
