@@ -38,7 +38,7 @@ export default function Header({
               type="text"
               placeholder="ابحث عن طلبك..."
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full sm:w-36 min-w-0 bg-transparent text-sm text-[#3E2A1D] outline-none placeholder:text-[#3E2A1D]/45"
+              className="w-full sm:w-36 min-w-0 bg-transparent text-sm text-[#3E2A1D] outline-none placeholder:text-transparent sm:placeholder:text-[#3E2A1D]/45"
             />
           </div>
 
