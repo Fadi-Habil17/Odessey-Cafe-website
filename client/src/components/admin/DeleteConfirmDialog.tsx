@@ -19,9 +19,9 @@ export default function DeleteConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-aegean-900/60 backdrop-blur-sm" onClick={onCancel} />
+      <button type="button" aria-label="إغلاق تأكيد الحذف" className="cart-backdrop-enter absolute inset-0 cursor-default bg-aegean-900/60 backdrop-blur-sm" onClick={onCancel} />
 
-      <div dir="rtl" className="relative bg-marble-50 rounded-2xl max-w-sm w-full shadow-2xl p-6 text-center">
+      <div dir="rtl" className="modal-enter relative bg-marble-50 rounded-2xl max-w-sm w-full shadow-2xl p-6 text-center">
         <button
           onClick={onCancel}
           className="absolute top-4 left-4 text-aegean-400 hover:text-aegean-600"

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Search, ShoppingBag } from "lucide-react";
 
 interface HeaderProps {
@@ -11,46 +12,57 @@ export default function Header({
   onSearchChange,
   onCartClick,
 }: HeaderProps) {
+  const [badgeAnimation, setBadgeAnimation] = useState(false);
+
+  useEffect(() => {
+    if (!cartCount) return;
+    setBadgeAnimation(true);
+    const timeout = window.setTimeout(() => setBadgeAnimation(false), 320);
+    return () => window.clearTimeout(timeout);
+  }, [cartCount]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DAB383]/70 bg-[#F5F0E8]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
-        <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-40 border-b border-gold-300/70 bg-marble-100/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:py-4">
+        <a href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3" aria-label="Odessey Cafe - الصفحة الرئيسية">
           <img
             src="/Logo.jpg"
             alt="Odessey Cafe logo"
-            className="h-12 w-12 shrink-0 rounded-full border border-[#DAB383] bg-[#3E2A1D] object-contain p-1 shadow-card"
+            className="h-10 w-10 rounded-full border border-gold-300 bg-aegean-900 object-contain p-1 shadow-card sm:h-12 sm:w-12"
           />
           <div>
-            <h1 className="font-display text-2xl leading-none tracking-[0.08em] text-[#3E2A1D] sm:text-[2rem]">
-              ODEYSSEY
-            </h1>
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#754E2E]">
+            <span className="block font-display text-xl leading-none tracking-[0.08em] text-aegean-900 sm:text-[2rem]">
+              ODYSSEY
+            </span>
+            <span className="text-[9px] uppercase tracking-[0.28em] text-aegean-600 sm:text-[10px]">
               CAFE
-            </p>
+            </span>
           </div>
-        </div>
+        </a>
 
-        <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-start">
-          {/* حقل البحث */}
-          <div className="flex items-center flex-1 sm:flex-initial rounded-full border border-[#DAB383]/80 bg-[#F5F0E8] px-3 py-2 text-sm text-[#3E2A1D] transition-colors focus-within:border-[#754E2E]">
-            <Search size={15} className="ml-2 shrink-0 text-[#754E2E]" />
+        <div className="flex w-full items-center justify-end gap-2 sm:w-auto sm:gap-3">
+          <label className="flex min-w-0 flex-1 items-center rounded-full border border-gold-200 bg-marble-50 px-3 py-2 text-sm text-aegean-900 transition-colors focus-within:border-aegean-600 sm:w-56 sm:flex-initial">
+            <Search size={15} className="ml-2 shrink-0 text-aegean-600" />
             <input
-              type="text"
+              type="search"
               placeholder="ابحث عن طلبك..."
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full sm:w-36 min-w-0 bg-transparent text-sm text-[#3E2A1D] outline-none placeholder:text-[#3E2A1D]/45"
+              onChange={(event) => onSearchChange(event.target.value)}
+              className="w-full min-w-0 bg-transparent text-xs outline-none placeholder:text-aegean-500/70 sm:text-sm"
+              aria-label="ابحث في قائمة الطعام"
             />
-          </div>
+          </label>
 
-          {/* زر السلة */}
           <button
+            type="button"
             onClick={onCartClick}
-            className="relative flex shrink-0 items-center justify-center rounded-full border border-[#DAB383] bg-[#E8DDCC] p-2.5 text-[#3E2A1D] transition-transform hover:-translate-y-0.5 active:scale-95"
-            aria-label="Open cart"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-300 bg-marble-200 text-aegean-900 transition-all hover:-translate-y-0.5 hover:bg-gold-100 active:scale-95 sm:h-11 sm:w-11"
+            aria-label={`فتح السلة، ${cartCount} قطعة`}
           >
-            <ShoppingBag size={17} />
+            <ShoppingBag size={18} />
             {cartCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#754E2E] text-[10px] font-bold text-[#F5F0E8]">
+              <span
+                className={`absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-wine-600 px-1 text-[10px] font-bold text-marble-50 ${badgeAnimation ? "cart-badge-pop" : ""}`}
+              >
                 {cartCount}
               </span>
             )}

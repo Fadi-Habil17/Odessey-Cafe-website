@@ -93,12 +93,12 @@ export default function ItemFormModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-aegean-900/60 backdrop-blur-sm" onClick={onClose} />
+      <button type="button" aria-label="إغلاق النموذج" className="cart-backdrop-enter absolute inset-0 cursor-default bg-aegean-900/60 backdrop-blur-sm" onClick={onClose} />
 
       <form
         onSubmit={handleSubmit}
         dir="rtl"
-        className="relative bg-marble-50 rounded-2xl max-w-lg w-full shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="modal-enter relative bg-marble-50 rounded-2xl max-w-lg w-full shadow-2xl max-h-[90vh] overflow-y-auto"
       >
         <div className="sticky top-0 bg-aegean-900 px-5 py-4 flex items-center justify-between z-10">
           <h2 className="text-marble-50 font-bold text-lg">
